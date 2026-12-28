@@ -33,3 +33,29 @@ jobs:
           name: screens
           path: screens
       - run: docker compose up -d --build --wait
+  release:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish DiamondPulse preview'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: screens
+          path: screens
+      - name: Publish screenshots and verified source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add screens
+          git diff --cached --quiet || git commit -m 'Publish verified screenshots'
+          git push origin HEAD:main
+          git archive --format=zip --prefix=DiamondPulse/ -o DiamondPulse.zip HEAD
+          unzip -tq DiamondPulse.zip
+          sha256sum DiamondPulse.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create v1.0.0-preview.1 --target "$(git rev-parse HEAD)" --prerelease --title 'DiamondPulse · 1.0 Preview' --notes 'DiamondPulse by Shanmukh Sharma. Extract the source and run docker compose up --build. Open http://localhost:8000 and try the July 4 archive.' DiamondPulse.zip SHA256SUMS
