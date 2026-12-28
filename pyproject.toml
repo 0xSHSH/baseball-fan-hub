@@ -1,7 +1,7 @@
 [project]
-name = "repl-nix-workspace"
+name = "diamondpulse"
 version = "0.1.0"
-description = "Add your description here"
+description = "DiamondPulse optional legacy Streamlit demo"
 requires-python = ">=3.11"
 dependencies = [
     "google-cloud-aiplatform>=1.78.0",

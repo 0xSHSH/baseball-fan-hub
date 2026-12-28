@@ -43,3 +43,7 @@ Thumbs.db
 # Project specific
 *.log
 sample_highlight.mp4
+
+node_modules/
+*.sqlite*
+

@@ -1,0 +1,35 @@
+name: DiamondPulse
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cd web && npm ci && npm run build
+      - run: pip install -r requirements.txt pytest playwright && python -m pytest -q
+      - run: |
+          OFFLINE=1 python -m uvicorn api.app:app --port 8000 &
+          server=$!
+          playwright install chromium
+          python tests/browser.py
+          kill $server
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: screens
+      - run: docker compose up -d --build --wait
