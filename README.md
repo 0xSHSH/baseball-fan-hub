@@ -67,3 +67,10 @@ Start the native server with OFFLINE=1. In another activated terminal run `playw
 If startup fails, inspect `docker compose logs diamondpulse` and check that port 8000 is free. If live data is unavailable, use the archive and check connectivity to statsapi.mlb.com.
 
 [MIT license](LICENSE) applies to the code. Third-party data and linked media remain subject to their respective rights.
+
+
+---
+
+If you found this repository useful, you can support [Shanmukh Sharma’s open-source work](https://buymeacoffee.com/shanmukhsharma).
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/shanmukhsharma)
